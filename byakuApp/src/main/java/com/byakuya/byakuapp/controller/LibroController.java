@@ -35,8 +35,8 @@ public class LibroController {
         return  ResponseEntity.status(HttpStatus.CREATED).body(newLibro);
     }
 
-    @DeleteMapping
-    public ResponseEntity<Void> dleteLibro(@PathVariable("id") Integer id){
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteLibro(@PathVariable("id") Integer id){
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
